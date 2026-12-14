@@ -1,134 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DHC Automation and Controls</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #3B82F6;
-            --secondary: #1E40AF;
-        }
-        body {
-            background-color: #111827;
-            color: #E5E7EB;
-        }
-        .gradient-text {
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .card {
-            background: rgba(31, 41, 55, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHC Automation and Controls</title>
+<meta name="description" content="DHC Automation and Controls installs, upgrades and services building automation systems for commercial buildings in Ottawa and Eastern Ontario. 24/7 emergency service. Since 2004.">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhcautomation.ca/">
+<meta property="og:title" content="DHC Automation and Controls">
+<meta property="og:description" content="Building automation installed, upgraded and serviced for commercial buildings in Ottawa and Eastern Ontario. 24/7 emergency service. Since 2004.">
+<link rel="canonical" href="https://dhcautomation.ca/">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The company site. Same dark slate family as slatebas.com, with DHC's red as the service colour
+   and blue kept for the platform section. The phone number is the main element of the first screen. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0e13;
+  --bg-2: #0f151c;
+  --panel: #151d27;
+  --line: #243040;
+  --ink: #e9eef4;
+  --mute: #9aa8b9;
+  --dim: #66768a;
+  --red: #e2574c;         /* DHC service red, lifted for dark backgrounds */
+  --red-btn: #c9372f;
+  --blue: #5b9dff;        /* the platform */
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --wrap: 1180px;
+  --gutter: clamp(18px, 4vw, 44px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.62 var(--body); overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd, dt, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 4.75vw, 4.3rem); font-weight: 780; font-stretch: 114%; line-height: 1; letter-spacing: -0.026em; }
+h1 span { display: block; }
+h2 { font-size: clamp(1.95rem, 3.7vw, 3.05rem); font-weight: 720; font-stretch: 112%; line-height: 1.04; letter-spacing: -0.018em; }
+h3 { font-size: 1.16rem; font-weight: 680; font-stretch: 108%; line-height: 1.2; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.band { padding-block: clamp(72px, 10vw, 128px); }
+.band-alt { background: var(--bg-2); border-block: 1px solid #161f2a; }
+.lede { color: var(--mute); font-size: 1.13rem; max-width: 60ch; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; font: 600 1rem/1 var(--body); text-decoration: none; border: 1px solid transparent; transition: background-color .15s, border-color .15s; }
+.btn-primary { background: var(--red-btn); color: #fff; }
+.btn-primary:hover { background: #d8453c; }
+.btn-quiet { border-color: var(--line); color: var(--ink); }
+.btn-quiet:hover { border-color: #3b4d63; background: #121a24; }
+.btn-blue { background: var(--blue); color: #06101f; }
+.btn-blue:hover { background: #7db1ff; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(10, 14, 19, .88); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid #161f2a; }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
+.logo { display: inline-flex; align-items: center; text-decoration: none; }
+.logo img { height: 54px; width: auto; }
+.nav-links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
+.nav-links a { color: var(--mute); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links .tel { color: var(--ink); font: 600 0.98rem/1 var(--mono); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; white-space: nowrap; }
+.nav-links .tel:hover { border-color: #3b4d63; background: #121a24; }
+@media (max-width: 860px) { .nav-links a:not(.tel) { display: none; } }
+
+/* first screen */
+.hero { position: relative; padding-block: clamp(44px, 6.5vw, 96px) clamp(60px, 8vw, 112px); overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto 46%; height: 130%; background: radial-gradient(closest-side, rgba(226, 87, 76, .10), rgba(226, 87, 76, 0) 70%); pointer-events: none; }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.hero .lede { margin-top: 28px; font-size: clamp(1.08rem, 1.5vw, 1.24rem); max-width: 52ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.since { margin-top: 38px; color: var(--dim); font-size: 0.95rem; }
+
+.desk { background: linear-gradient(180deg, #17202b, #121a24); border: 1px solid #2a394b; border-top: 3px solid var(--red); border-radius: 4px 4px 18px 18px; padding: clamp(22px, 3vw, 34px); box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .9); }
+.desk-label { color: var(--mute); font-size: 0.95rem; font-weight: 500; }
+.desk-tel { display: block; margin-top: 10px; font: 780 clamp(2.1rem, 4.1vw, 3.3rem)/1 var(--display); font-stretch: 108%; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.desk-tel:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 8px; text-decoration-thickness: 3px; }
+.desk dl { margin-top: 28px; border-top: 1px solid var(--line); }
+.desk dl div { display: grid; grid-template-columns: 116px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.desk dl div:last-child { border-bottom: 0; padding-bottom: 0; }
+.desk dt { color: var(--dim); font-size: 0.92rem; }
+.desk dd { color: var(--ink); font-size: 1rem; }
+.desk dd small { display: block; color: var(--mute); font-size: 0.92rem; }
+.desk dd a { text-decoration-color: #3b4d63; text-underline-offset: 4px; }
+.desk dd a:hover { text-decoration-color: var(--ink); }
+@media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } h1 { font-size: clamp(2.5rem, 9.4vw, 4.6rem); } }
+@media (max-width: 420px) { .desk dl div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* services */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+@media (max-width: 860px) { .head { grid-template-columns: 1fr; } }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 5vw, 72px); margin-top: clamp(36px, 5vw, 60px); }
+.work li { display: grid; grid-template-columns: 20px 1fr; gap: 14px; padding: 24px 0; border-top: 1px solid var(--line); }
+.work li::before { content: ""; width: 9px; height: 9px; margin-top: .5em; border-radius: 2px; background: var(--red); transform: rotate(45deg); }
+.work p { color: var(--mute); margin-top: 6px; font-size: 1rem; max-width: 46ch; }
+@media (max-width: 760px) { .work { grid-template-columns: 1fr; } }
+
+/* platform */
+.platform { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.platform figure img { width: min(100%, 400px); margin-inline: auto; }
+.platform .lede { margin-top: 20px; }
+.layers { margin-top: 30px; border-top: 1px solid var(--line); }
+.layers a { display: grid; grid-template-columns: 150px 1fr auto; gap: 16px; align-items: baseline; padding: 16px 2px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.layers b { font: 680 1.08rem/1.2 var(--display); font-stretch: 108%; }
+.layers span { color: var(--mute); font-size: 0.98rem; }
+.layers i { font-style: normal; color: var(--blue); font-size: 0.92rem; font-weight: 600; white-space: nowrap; }
+.layers a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.platform .btn { margin-top: 30px; }
+@media (max-width: 860px) { .platform { grid-template-columns: 1fr; } .platform figure img { width: min(72%, 320px); } }
+@media (max-width: 560px) { .layers a { grid-template-columns: 1fr auto; } .layers span { grid-column: 1 / -1; grid-row: 2; } }
+
+/* about */
+.why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(36px, 5vw, 60px); }
+.why li { border-top: 2px solid var(--line); padding-top: 20px; }
+.why p { color: var(--mute); margin-top: 8px; font-size: 0.99rem; }
+@media (max-width: 960px) { .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .why { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact { padding-block: clamp(72px, 10vw, 128px); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
+.contact .lede { margin-top: 18px; }
+.contact .hero-cta { margin-top: 30px; }
+.contact dl { border-top: 1px solid var(--line); }
+.contact dl div { display: grid; grid-template-columns: 116px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.contact dt { color: var(--dim); font-size: 0.92rem; }
+.contact dd a { text-decoration-color: #3b4d63; text-underline-offset: 4px; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+footer { border-top: 1px solid #161f2a; padding-block: 40px 48px; color: var(--dim); font-size: 0.92rem; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 32px; }
+.foot img { height: 78px; width: auto; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot a { color: var(--mute); text-decoration: none; }
+.foot a:hover { color: var(--ink); }
+.foot p { flex-basis: 100%; }
+</style>
 </head>
-<body class="min-h-screen">
-    <!-- Navigation -->
-    <nav class="bg-gray-900 border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center">
-                    <span class="text-2xl font-bold gradient-text">DHC Automation and Controls</span>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2">Home</a>
-                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2">Services</a>
-                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2">Solutions</a>
-                        <a href="#" class="text-gray-300 hover:text-white px-3 py-2">Contact</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="DHC Automation and Controls, home"><img src="images/logo.png" width="500" height="275" alt="DHC Automation &amp; Controls Ltd."></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#platform">Our platform</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="tel" href="tel:+16132401960">613-240-1960</a>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <div class="relative bg-gray-900 overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="relative z-10 pb-8 sm:pb-16 md:pb-20 lg:pb-28 xl:pb-32">
-                <main class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 xl:mt-28">
-                    <div class="text-center">
-                        <h1 class="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl">
-                            <span class="block">Intelligent Building</span>
-                            <span class="block gradient-text">Automation Solutions</span>
-                        </h1>
-                        <p class="mt-3 text-base text-gray-400 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl">
-                            Transforming buildings into smart, efficient, and sustainable spaces through advanced automation and control systems.
-                        </p>
-                        <div class="mt-5 sm:mt-8 sm:flex sm:justify-center">
-                            <div class="rounded-md shadow">
-                                <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:py-4 md:text-lg md:px-10">
-                                    Get Started
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </main>
-            </div>
-        </div>
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span>Building controls,</span><span>looked after.</span></h1>
+      <p class="lede">DHC Automation and Controls installs, upgrades and services building automation systems for commercial buildings in Ottawa and Eastern Ontario.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:info@dhcautomation.ca?subject=Service%20request">Request service</a>
+        <a class="btn btn-quiet" href="#services">See what we do</a>
+      </div>
+      <p class="since">In building automation since 2004.</p>
     </div>
+    <aside class="desk" aria-label="Service line">
+      <p class="desk-label">Service line</p>
+      <a class="desk-tel" href="tel:+16132401960">613-240-1960</a>
+      <dl>
+        <div><dt>After hours</dt><dd>Extension 4<small>Emergency service, 24 hours a day, 7 days a week</small></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@dhcautomation.ca">info@dhcautomation.ca</a></dd></div>
+        <div><dt>Based in</dt><dd>Ottawa, Ontario</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
 
-    <!-- Services Section -->
-    <div class="py-12 bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
-                    Our Services
-                </h2>
-                <p class="mt-4 text-lg text-gray-400">
-                    Comprehensive building automation solutions for modern facilities
-                </p>
-            </div>
-
-            <div class="mt-10">
-                <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                    <!-- Service Card 1 -->
-                    <div class="card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-white">Building Automation Systems</h3>
-                        <p class="mt-2 text-gray-400">
-                            Integrated control systems for HVAC, lighting, and security to optimize building performance and energy efficiency.
-                        </p>
-                    </div>
-
-                    <!-- Service Card 2 -->
-                    <div class="card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-white">Systems Integration</h3>
-                        <p class="mt-2 text-gray-400">
-                            Seamless integration of various building systems into a single, unified platform for centralized control and monitoring.
-                        </p>
-                    </div>
-
-                    <!-- Service Card 3 -->
-                    <div class="card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-white">Energy Management</h3>
-                        <p class="mt-2 text-gray-400">
-                            Advanced solutions for monitoring and optimizing energy consumption, reducing costs and environmental impact.
-                        </p>
-                    </div>
-                    
-                    <!-- Service Card 4 -->
-                    <div class="card p-6 rounded-lg">
-                        <h3 class="text-xl font-bold text-white">Emergency Service</h3>
-                        <p class="mt-2 text-gray-400">
-                            24/7 after hours service available. Call 613-240-1960, Ext. 4.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="band band-alt" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we do.</h2>
+      <p class="lede">Controls work for commercial buildings, from a single service call to a full front-end upgrade.</p>
     </div>
+    <ul class="work">
+      <li><div><h3>Service and troubleshooting</h3><p>Controls and HVAC problems found and fixed, on site or remotely.</p></div></li>
+      <li><div><h3>Front-end upgrades</h3><p>New graphics, alarms and trends on the controllers you already own.</p></div></li>
+      <li><div><h3>Controller retrofits</h3><p>Failed, obsolete and pneumatic controls replaced with open, serviceable equipment.</p></div></li>
+      <li><div><h3>New installations</h3><p>Supply, installation and commissioning of building automation for new work and renovations.</p></div></li>
+      <li><div><h3>Systems integration</h3><p>Boilers, rooftop units, meters and other equipment brought onto one front end over BACnet and Modbus.</p></div></li>
+      <li><div><h3>Planned maintenance</h3><p>Scheduled visits to check, tune and back up your system before problems show up.</p></div></li>
+      <li><div><h3>Energy and metering</h3><p>Power metering and trends that show where the energy goes.</p></div></li>
+      <li><div><h3>Building networks and remote access</h3><p>Secure connections so your building systems can be reached and supported from anywhere.</p></div></li>
+    </ul>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <p class="text-gray-400">&copy; 2025 D.H.C. Automation and Controls Ltd. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+<section class="band" id="platform">
+  <div class="wrap platform">
+    <figure>
+      <img src="assets/stack.webp" width="1137" height="1688" loading="lazy" alt="Four layers stacked above each other. From the bottom: existing building controllers, a gateway board, the SlateBAS dashboard and the VERA assistant.">
+    </figure>
+    <div>
+      <h2>Our own platform, built in Ottawa.</h2>
+      <p class="lede">We build the software and hardware we install. It runs on the controllers a building already has, so an upgrade does not start with tearing equipment out.</p>
+      <div class="layers">
+        <a href="https://slatebas.com/#slatebas"><b>SlateBAS</b><span>The front end your operators use: graphics, alarms, trends and schedules in any browser.</span><i>slatebas.com</i></a>
+        <a href="https://slatebas.com/#vera"><b>VERA</b><span>The operations assistant. Watches the building and tells your team what needs attention.</span><i>slatebas.com</i></a>
+        <a href="https://slatebas.com/#hardware"><b>Slate hardware</b><span>Gateways, tools and controllers that connect the field bus.</span><i>slatebas.com</i></a>
+        <a href="https://slatebas.com/#documents"><b>Documents</b><span>Product overviews and data sheets to attach to a proposal or hand to your engineer.</span><i>slatebas.com</i></a>
+      </div>
+      <a class="btn btn-blue" href="https://slatebas.com">Visit slatebas.com</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="about">
+  <div class="wrap">
+    <div class="head">
+      <h2>A controls company since 2004.</h2>
+      <p class="lede">We are an independent building automation contractor. Owners, property managers and mechanical contractors call us to keep their buildings comfortable and their systems working.</p>
+    </div>
+    <ul class="why">
+      <li><h3>We work on what you have</h3><p>Open protocols and the equipment already in the building. No forced replacements.</p></li>
+      <li><h3>One company for the life of the system</h3><p>The people who install your controls are the people who service them.</p></li>
+      <li><h3>Supported remotely</h3><p>Many problems can be diagnosed and fixed before a truck rolls.</p></li>
+      <li><h3>There after hours</h3><p>Emergency service 24 hours a day, 7 days a week.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Call us about your building.</h2>
+      <p class="lede">Tell us what the building is doing, or not doing. We will tell you what we would look at first.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:info@dhcautomation.ca?subject=Service%20request">Email us</a>
+        <a class="btn btn-quiet" href="tel:+16132401960">Call 613-240-1960</a>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Phone</dt><dd><a href="tel:+16132401960">613-240-1960</a></dd></div>
+      <div><dt>After hours</dt><dd>Extension 4, 24/7 emergency service</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@dhcautomation.ca">info@dhcautomation.ca</a></dd></div>
+      <div><dt>Based in</dt><dd>Ottawa, Ontario</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="images/logo.png" width="500" height="275" loading="lazy" alt="DHC Automation &amp; Controls Ltd.">
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#platform">Our platform</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://slatebas.com">slatebas.com</a>
+    </nav>
+    <p>&copy; 2026 D.H.C. Automation and Controls Ltd. Ottawa, Canada.</p>
+  </div>
+</footer>
+
 </body>
 </html>
