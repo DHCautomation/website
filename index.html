@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DHC Automation and Controls</title>
-<meta name="description" content="DHC Automation and Controls installs, upgrades and services building automation systems for commercial buildings in Ottawa and Eastern Ontario. 24/7 emergency service. Since 2004.">
+<meta name="description" content="DHC Automation and Controls designs, installs, upgrades and services building automation systems for commercial buildings in Ottawa and across Eastern Canada. 24/7 emergency service. Since 2004.">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dhcautomation.ca/">
 <meta property="og:title" content="DHC Automation and Controls">
-<meta property="og:description" content="Building automation installed, upgraded and serviced for commercial buildings in Ottawa and Eastern Ontario. 24/7 emergency service. Since 2004.">
+<meta property="og:description" content="Building automation designed, installed, upgraded and serviced for commercial buildings in Ottawa and across Eastern Canada. 24/7 emergency service. Since 2004.">
 <link rel="canonical" href="https://dhcautomation.ca/">
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
   --gutter: clamp(18px, 4vw, 44px);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.62 var(--body); overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
@@ -64,9 +64,10 @@ h3 { font-size: 1.16rem; font-weight: 680; font-stretch: 108%; line-height: 1.2;
 
 /* nav */
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(10, 14, 19, .88); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid #161f2a; }
-.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 104px; }
 .logo { display: inline-flex; align-items: center; text-decoration: none; }
-.logo img { height: 54px; width: auto; }
+.logo img { height: 84px; width: auto; }
+@media (max-width: 560px) { .nav-in { height: 84px; } .logo img { height: 66px; } }
 .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
 .nav-links a { color: var(--mute); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
 .nav-links a:hover { color: var(--ink); }
@@ -140,7 +141,7 @@ h3 { font-size: 1.16rem; font-weight: 680; font-stretch: 108%; line-height: 1.2;
 
 footer { border-top: 1px solid #161f2a; padding-block: 40px 48px; color: var(--dim); font-size: 0.92rem; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 32px; }
-.foot img { height: 78px; width: auto; }
+.foot img { height: 120px; width: auto; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .foot a { color: var(--mute); text-decoration: none; }
 .foot a:hover { color: var(--ink); }
@@ -168,7 +169,7 @@ footer { border-top: 1px solid #161f2a; padding-block: 40px 48px; color: var(--d
   <div class="wrap hero-grid">
     <div>
       <h1><span>Building controls,</span><span>looked after.</span></h1>
-      <p class="lede">DHC Automation and Controls installs, upgrades and services building automation systems for commercial buildings in Ottawa and Eastern Ontario.</p>
+      <p class="lede">DHC Automation and Controls designs, installs, upgrades and services building automation systems for commercial buildings in Ottawa and across Eastern Canada.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="mailto:info@dhcautomation.ca?subject=Service%20request">Request service</a>
         <a class="btn btn-quiet" href="#services">See what we do</a>
@@ -191,13 +192,15 @@ footer { border-top: 1px solid #161f2a; padding-block: 40px 48px; color: var(--d
   <div class="wrap">
     <div class="head">
       <h2>What we do.</h2>
-      <p class="lede">Controls work for commercial buildings, from a single service call to a full front-end upgrade.</p>
+      <p class="lede">Controls work for commercial buildings, from a single service call to a full design-build project.</p>
     </div>
     <ul class="work">
       <li><div><h3>Service and troubleshooting</h3><p>Controls and HVAC problems found and fixed, on site or remotely.</p></div></li>
+      <li><div><h3>24/7 emergency service</h3><p>Someone answers after hours, every day of the year.</p></div></li>
+      <li><div><h3>Consulting and system assessments</h3><p>A straight read on what you have, what is failing and what it would take to put right.</p></div></li>
+      <li><div><h3>Design-build projects</h3><p>Controls designed, supplied, installed and commissioned by one team, for new work and renovations.</p></div></li>
       <li><div><h3>Front-end upgrades</h3><p>New graphics, alarms and trends on the controllers you already own.</p></div></li>
       <li><div><h3>Controller retrofits</h3><p>Failed, obsolete and pneumatic controls replaced with open, serviceable equipment.</p></div></li>
-      <li><div><h3>New installations</h3><p>Supply, installation and commissioning of building automation for new work and renovations.</p></div></li>
       <li><div><h3>Systems integration</h3><p>Boilers, rooftop units, meters and other equipment brought onto one front end over BACnet and Modbus.</p></div></li>
       <li><div><h3>Planned maintenance</h3><p>Scheduled visits to check, tune and back up your system before problems show up.</p></div></li>
       <li><div><h3>Energy and metering</h3><p>Power metering and trends that show where the energy goes.</p></div></li>
@@ -229,7 +232,7 @@ footer { border-top: 1px solid #161f2a; padding-block: 40px 48px; color: var(--d
   <div class="wrap">
     <div class="head">
       <h2>A controls company since 2004.</h2>
-      <p class="lede">We are an independent building automation contractor. Owners, property managers and mechanical contractors call us to keep their buildings comfortable and their systems working.</p>
+      <p class="lede">We are an independent building automation contractor based in Ottawa, looking after buildings from Toronto to Halifax. Owners, property managers, engineers and mechanical contractors call us to keep their buildings comfortable and their systems working.</p>
     </div>
     <ul class="why">
       <li><h3>We work on what you have</h3><p>Open protocols and the equipment already in the building. No forced replacements.</p></li>
